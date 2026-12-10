@@ -1,0 +1,22 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Dependencies and build output
+node_modules/
+build/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets and local config
+.env
+.env.local
+.env.*.local
+
+# Local data
+*.db
+*.db-journal
+*.bak*
+backend/uploads/
+*.log

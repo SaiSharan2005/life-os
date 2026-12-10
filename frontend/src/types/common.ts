@@ -1,0 +1,20 @@
+export interface PaginationMeta {
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+}
+
+export interface PaginatedResponse<T> {
+  success: boolean;
+  message: string;
+  data: T[];
+  pagination: PaginationMeta;
+}
+
+export interface SingleResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+  pagination?: PaginationMeta;
+}
