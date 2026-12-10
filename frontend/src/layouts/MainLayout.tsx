@@ -37,7 +37,7 @@ export const MainLayout: React.FC = () => {
               )}
             >
               <Search size={14} className="group-hover:text-primary transition-colors" />
-              <span className="flex-1 text-left">Search everything...</span>
+              <span className="flex-1 text-left">Search commands...</span>
               <kbd className="text-[10px] bg-background/50 border border-border rounded px-1.5 py-0.5 font-mono opacity-60">⌘K</kbd>
             </button>
           </div>

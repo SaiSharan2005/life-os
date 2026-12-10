@@ -21,11 +21,12 @@ interface FocusCheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
   session: FocusSession;
+  elapsedMinutes: number;
   preSelectedTasks: Task[];
 }
 
 export const FocusCheckoutModal: React.FC<FocusCheckoutModalProps> = ({ 
-  isOpen, onClose, session, preSelectedTasks 
+  isOpen, onClose, session, elapsedMinutes, preSelectedTasks
 }) => {
   const { clearSession } = useFocusStore();
   const [notes, setNotes] = useState('');
@@ -76,7 +77,7 @@ export const FocusCheckoutModal: React.FC<FocusCheckoutModalProps> = ({
               <Clock size={18} className="text-primary" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-foreground leading-none">{session.duration_minutes}<span className="text-base font-normal text-muted-foreground ml-1">min</span></p>
+              <p className="text-2xl font-bold text-foreground leading-none">{elapsedMinutes}<span className="text-base font-normal text-muted-foreground ml-1">min</span></p>
               <p className="text-xs text-muted-foreground mt-0.5">focused time</p>
             </div>
           </div>

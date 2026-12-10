@@ -61,7 +61,7 @@ async def start_focus_session(
     await db.refresh(new_session, attribute_names=["tasks"])
     return new_session
 
-@router.get("/active", response_model=FocusSessionResponse)
+@router.get("/active", response_model=Optional[FocusSessionResponse])
 async def get_active_session(
     db: DbSession,
     current_user: CurrentUser
@@ -72,9 +72,7 @@ async def get_active_session(
         FocusSession.status == "active"
     ))
 
-    if not active_session:
-        raise HTTPException(status_code=404, detail="No active focus session found.")
-    return active_session
+    return active_session  # None when there is no active session
 
 @router.post("/{session_id}/complete", response_model=FocusSessionResponse)
 async def complete_focus_session(

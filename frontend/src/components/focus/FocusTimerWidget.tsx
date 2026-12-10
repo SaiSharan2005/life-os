@@ -183,7 +183,7 @@ export const FocusTimerWidget: React.FC<FocusTimerWidgetProps> = ({ pendingTasks
       )}
 
       {/* Checkout Modal */}
-      {isCheckoutOpen && (
+      {isCheckoutOpen && activeSession && (
         <FocusCheckoutModal 
           isOpen={isCheckoutOpen} 
           onClose={() => {
@@ -192,7 +192,8 @@ export const FocusTimerWidget: React.FC<FocusTimerWidgetProps> = ({ pendingTasks
             const { activeSession: current, timeRemaining: left, setIsRunning: resume } = useFocusStore.getState();
             if (current && left > 0) resume(true);
           }}
-          session={activeSession!}
+          session={activeSession}
+          elapsedMinutes={Math.max(1, Math.round((activeSession.duration_minutes * 60 - timeRemaining) / 60))}
           preSelectedTasks={pendingTasks.filter(t => selectedTaskIds.includes(t.id) || activeSession?.tasks?.some(st => st.id === t.id))}
         />
       )}
